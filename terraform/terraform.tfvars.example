@@ -5,4 +5,4 @@ github_repo_url  = "https://github.com/sureshshetty354/java-voting-project-.git"
 
 key_name         = "voting-key"
 
-ssh_cidr          = "YOUR_PUBLIC_IP/32"
+ssh_cidr         = "106.217.76.166/32"
