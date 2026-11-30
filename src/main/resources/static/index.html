@@ -19,7 +19,54 @@
     <h2>Voting Results</h2>
     <div id="results">Loading...</div>
 
-    <!-- Put your updated JavaScript here -->
+    <script>
+    async function vote(option) {
+        try {
+            const response = await fetch(
+                '/api/vote?option=' + encodeURIComponent(option),
+                { method: 'POST' }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to vote');
+            }
+
+            document.getElementById('message').innerText = data.message;
+            await loadResults();
+
+        } catch (error) {
+            document.getElementById('message').innerText =
+                'Voting failed: ' + error.message;
+        }
+    }
+
+    async function loadResults() {
+        try {
+            const response = await fetch('/api/results');
+
+            if (!response.ok) {
+                throw new Error('Unable to load results');
+            }
+
+            const data = await response.json();
+
+            document.getElementById('results').innerHTML =
+                Object.entries(data)
+                    .map(([name, count]) =>
+                        `<p>${name}: ${count} votes</p>`
+                    )
+                    .join('');
+
+        } catch (error) {
+            document.getElementById('results').innerText =
+                'Unable to load voting results';
+        }
+    }
+
+    loadResults();
+    </script>
 
 </body>
 </html>
