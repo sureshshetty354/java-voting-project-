@@ -1,48 +1,25 @@
-<script>
-async function vote(option) {
-    try {
-        const response = await fetch(
-            '/api/vote?option=' + encodeURIComponent(option),
-            { method: 'POST' }
-        );
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Voting Application</title>
+</head>
+<body>
 
-        const data = await response.json();
+    <h1>Online Voting System</h1>
+    <p>Choose your favourite programming language</p>
 
-        if (!response.ok) {
-            throw new Error(data.message || 'Unable to vote');
-        }
+    <button onclick="vote('Java')">Vote for Java</button>
+    <button onclick="vote('Python')">Vote for Python</button>
+    <button onclick="vote('JavaScript')">Vote for JavaScript</button>
 
-        document.getElementById('message').innerText = data.message;
-        await loadResults();
+    <div id="message"></div>
 
-    } catch (error) {
-        document.getElementById('message').innerText =
-            'Voting failed: ' + error.message;
-    }
-}
+    <h2>Voting Results</h2>
+    <div id="results">Loading...</div>
 
-async function loadResults() {
-    try {
-        const response = await fetch('/api/results');
+    <!-- Put your updated JavaScript here -->
 
-        if (!response.ok) {
-            throw new Error('Unable to load results');
-        }
-
-        const data = await response.json();
-
-        document.getElementById('results').innerHTML =
-            Object.entries(data)
-                .map(([name, count]) =>
-                    `<p>${name}: ${count} votes</p>`
-                )
-                .join('');
-
-    } catch (error) {
-        document.getElementById('results').innerText =
-            'Unable to load voting results';
-    }
-}
-
-loadResults();
-</script>
+</body>
+</html>
