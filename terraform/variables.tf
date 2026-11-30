@@ -1,3 +1,4 @@
+
 variable "aws_region" {
   description = "AWS deployment region"
   type        = string
@@ -12,5 +13,15 @@ variable "instance_type" {
 
 variable "ssh_cidr" {
   description = "Your public IP address"
+  type        = string
+}
+
+variable "key_name" {
+  description = "AWS EC2 key pair name"
+  type        = string
+}
+
+variable "github_repo_url" {
+  description = "GitHub repository URL"
   type        = string
 }
